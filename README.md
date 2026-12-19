@@ -10,32 +10,40 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 
 ### Highlights
 
-- **Procedural music generation:** 19 genres, evolving song sections, harmonies, groove variations and humanized timing.
+- **Procedural music generation:** 27 genres, evolving song sections, harmonies, groove variations and humanized timing.
 - **Browser DAW workflow:** a 12-track step sequencer, piano roll, arrangement timeline and 84 editable automation lanes.
 - **Sound synthesis and effects:** synthesized drums, physical-model guitar and bass, FM keys, strings, pads, Reese bass and more; filter resonance, compression, chorus, tremolo, delay, reverb, saturation and sidechain ducking.
 - **Mixing and mastering:** channel mixer, master dynamics and peak-normalized export.
-- **Audio visualizer:** 23 reactive visual styles including 11 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
+- **Audio visualizer:** 35 reactive visual styles including 17 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
 - **Open export formats:** WAV, MIDI, stems, JSON projects, PNG and supported video formats.
 
 **Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
-## v3.1 workflow
+## v3.2 workflow
 
-1. **Compose:** choose one of 19 genres, root, scale, tempo, swing and complexity. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
-2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. The generator composes an eight-bar harmonic phrase and evolving sections with fills, breakdowns, builds and drops.
+1. **Compose:** choose one of 27 genres, root, scale, tempo, swing and complexity. Choose a song form and sound palette. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
+2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. Choose Genre-aware song, Club / drops, Progressive journey, or Cinematic score. Section-relative harmonic phrases, motif variation, call-and-response, cadence notes, selective fills, voice leading and energy-based automation create deliberate development. Click individual harmony cells to override the root in a particular bar.
 3. **Automate:** in Arrangement, choose a track and parameter. Draw or enter points for each bar; seven automation lanes per instrument (gain, filter, pan, delay, reverb, resonance and chorus) interpolate across bars. Generate, rise, fall, wave and reset controls. 
-4. **Sound design:** select drum kits or pitched instrument presets and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Guitar and bass use synthesized plucked strings rather than recordings.
+4. **Sound design:** select from 46 pitched presets (including the classic preset) or 11 drum-kit presets (including classic), audition an individual instrument and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Pianos, mallets and plucked instruments use cached velocity-layer additive samples with distinct harmonic envelopes and inharmonic partials. Winds, bowed strings, brass, choir and evolving synths use harmonic spectral models, vibrato, body resonance, and animated filters; guitar and bass use synthesized plucked strings. All audio is synthesized, not recorded samples, and acoustic emulations are approximations.
 5. **Mix/master:** channel level, pan, mute/solo; master EQ, dynamics, output gain and optional peak normalization.
-6. **Visualize:** choose one of 23 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
+6. **Visualize:** choose one of 35 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
 7. **Export:** 44.1 kHz stereo, 16-bit WAV; MIDI notes, drums and CC automation on eight pitched channels (DAW mapping may vary); 12 individual stereo WAV stems in a ZIP (120-second limit); portable JSON project; PNG or music video.
 
-**Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1/v2 projects migrate on opening, preserving their pattern data and arrangement. Additional tracks are initially empty; click Generate full track for the v3 instrument presets, new arrangements and performance variations. The Arrangement page includes a switch for seeded bar-to-bar humanization.
+**Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.2 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
 
 ## Genres and visuals
 
-Hip Hop, Trap, Afro House, Neo Soul, Indie Pop, Techno, Ambient, Rock, Alternative Rock, Punk Rock, Electronic, Drum & Bass, Liquid DnB, House, UK Garage, Dubstep, Funk, Reggae and Cinematic.
+Hip Hop, Trap, Afro House, Neo Soul, Indie Pop, Techno, Ambient, Rock, Alternative Rock, Punk Rock, Electronic, Drum & Bass, Liquid DnB, House, UK Garage, Dubstep, Funk, Reggae, Cinematic, Jazz Fusion, Disco, Lo-fi, Trance, Synthwave, Latin Pop, Bollywood Fusion and Orchestral.
 
 The original 13 styles remain (Orbital, Spectrum, Waveform, Tunnel, Particles, 3D Nebula, 3D Terrain, 3D Torus, 3D City, 3D Vortex, 3D Crystal, Kaleidoscope and Silk Ribbons). Version 3.1 adds **3D Starflight, 3D Helix, 3D Audio Sphere, 3D Prism Palace, 3D Fractal Garden, Aurora Veils, Liquid Bloom, Circuit Rain, Solar Flare and Fractal Bloom**. 3D scenes use perspective projection and animated geometry drawn to Canvas, so recording and image export work through the existing canvas pipeline without 3D libraries or a GPU requirement.
+
+### Version 3.2 additions
+
+**12 new scenes:** 3D Ocean World, 3D Attractor, 3D Neon Cathedral, 3D Orbital Rings, 3D Morphing Sculpture, 3D Spectral Canyon, Chromatic Ink, Geometric Mosaic, Warp Drive, Mandala Pulse, Fireflies and Nebula Clouds.
+
+**27 new instrument sounds:** Concert Piano, Felt Piano, Wurlitzer, Clavinet, Vibraphone, Marimba, Kalimba, Concert Harp, Nylon Guitar, Sitar, Music Box, Bowed Violin, Cello, Flute, Clarinet, Alto Sax, Muted Trumpet, French Horn, Choir Vowels, FM Mallet, Resonant Pluck, Evolving Lead, Wavetable Motion, Granular Pad, Tape Keys, Growl Bass and Slap Bass.
+
+Four new kits: Vintage funk, Deep house, Orchestral percussion and World percussion. The 12 flexible tracks still use the same editor and exports; each can choose from the appropriate instrument or drum-kit library. The palette selection offers genre-based, acoustic/organic, hybrid and electronic sound design. MIDI program numbers are approximations and may vary in external DAWs.
 
 ## Visual director
 
