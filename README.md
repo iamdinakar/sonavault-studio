@@ -1,8 +1,23 @@
 # SONAVAULT Studio
 
-**[Launch SONAVAULT](https://sonavault-studio.netly.workers.dev/)**
+**Make music. Shape the sound. Bring it to life visually.**
 
-Local-first, procedural music production and audio-reactive visualizer. An original, open-source browser studio that takes you from a beat to a finished instrumental and its music video. No backend, subscription, model API, sample pack or dependencies. Runs in the browser using Web Audio, Canvas and MediaRecorder.
+[**Launch the free studio**](https://sonavault-studio.netly.workers.dev/) · [Source download](https://sonavault-studio.netly.workers.dev/sonavault-source.zip) · [MIT License](LICENSE)
+
+SONAVAULT Studio is a free, open-source, browser-based music production workstation and audio-reactive visualizer. Generate original instrumental tracks with procedural composition, then edit beats, melodies, chords, arrangements, automation, effects, mixing and mastering. Export audio and MIDI for use in your favorite DAW, or create a music visualizer video directly in the studio.
+
+Built for beatmakers, independent musicians, electronic music producers, creative coders and anyone exploring generative music. No AI model, account, subscription, server, sample pack or external dependencies required. Your projects and audio processing stay in your browser.
+
+### Highlights
+
+- **Procedural music generation:** seven genres, evolving song sections, harmonies, groove variations and humanized timing.
+- **Browser DAW workflow:** an eight-track step sequencer, piano roll, arrangement timeline and 40 editable automation lanes.
+- **Sound synthesis and effects:** Web Audio API instruments, filters, delay, reverb, saturation and sidechain ducking.
+- **Mixing and mastering:** channel mixer, master dynamics and peak-normalized export.
+- **Audio visualizer:** five reactive visual styles and video recording with the music.
+- **Open export formats:** WAV, MIDI, stems, JSON projects, PNG and supported video formats.
+
+**Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
 ## v2.0 workflow
 
@@ -17,6 +32,13 @@ Local-first, procedural music production and audio-reactive visualizer. An origi
 **Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1 projects migrate on opening without replacing their patterns; click Generate full track to create a new v2 arrangement.
 
 ## Run locally
+
+Clone or [download the repository](https://github.com/iamdinakar/sonavault-studio/archive/refs/heads/main.zip):
+
+```sh
+git clone https://github.com/iamdinakar/sonavault-studio.git
+cd sonavault-studio
+```
 
 Open `index.html` in a modern browser. For the most reliable audio and video APIs, use a local server:
 
@@ -33,6 +55,12 @@ Upload `index.html` to a Cloudflare static asset Worker, or upload the folder on
 ## Limitations and privacy
 
 All composition, synthesis, audio processing and exports are local. Project data autosaves in localStorage; export a JSON backup before clearing browser data. Audio render duration depends on the device and project size. Mixer meters indicate pattern activity, not measured per-channel audio amplitude. Mastering uses a basic DSP chain rather than certified LUFS/true peak. Stems omit the master chain. Video capture codec support varies; Chrome/Edge recommended. Keep the tab open and visible, stop recording to save an early clip. Full audio sample import, VST/plugin hosting, multitrack recording and collaboration are not implemented.
+
+## Contribute
+
+Try the studio, share your creations and help improve SONAVAULT. [Report a bug or suggest a feature](https://github.com/iamdinakar/sonavault-studio/issues), fork the project, or submit a pull request. Ideas for new genres, instruments, procedural arrangements, automation curves, visualization styles, accessibility and export improvements are welcome.
+
+If the project is useful to you, consider starring it to help other musicians and developers discover it.
 
 ## License
 
