@@ -14,19 +14,19 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 - **Browser DAW workflow:** a 12-track step sequencer, piano roll, arrangement timeline and 84 editable automation lanes.
 - **Sound synthesis and effects:** synthesized drums, physical-model guitar and bass, FM keys, strings, pads, Reese bass and more; filter resonance, compression, chorus, tremolo, delay, reverb, saturation and sidechain ducking.
 - **Mixing and mastering:** channel mixer, master dynamics and peak-normalized export.
-- **Audio visualizer:** 13 reactive visual styles including six perspective-rendered 3D scenes, motion/detail/color controls and video recording with the music.
+- **Audio visualizer:** 23 reactive visual styles including 11 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
 - **Open export formats:** WAV, MIDI, stems, JSON projects, PNG and supported video formats.
 
 **Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
-## v3.0 workflow
+## v3.1 workflow
 
 1. **Compose:** choose one of 19 genres, root, scale, tempo, swing and complexity. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
 2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. The generator composes an eight-bar harmonic phrase and evolving sections with fills, breakdowns, builds and drops.
 3. **Automate:** in Arrangement, choose a track and parameter. Draw or enter points for each bar; seven automation lanes per instrument (gain, filter, pan, delay, reverb, resonance and chorus) interpolate across bars. Generate, rise, fall, wave and reset controls. 
 4. **Sound design:** select drum kits or pitched instrument presets and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Guitar and bass use synthesized plucked strings rather than recordings.
 5. **Mix/master:** channel level, pan, mute/solo; master EQ, dynamics, output gain and optional peak normalization.
-6. **Visualize:** choose one of 13 audio-reactive styles, colors, detail, motion speed and aspect ratios. Record the canvas with audio in real time (WebM or MP4 when supported).
+6. **Visualize:** choose one of 23 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
 7. **Export:** 44.1 kHz stereo, 16-bit WAV; MIDI notes, drums and CC automation on eight pitched channels (DAW mapping may vary); 12 individual stereo WAV stems in a ZIP (120-second limit); portable JSON project; PNG or music video.
 
 **Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1/v2 projects migrate on opening, preserving their pattern data and arrangement. Additional tracks are initially empty; click Generate full track for the v3 instrument presets, new arrangements and performance variations. The Arrangement page includes a switch for seeded bar-to-bar humanization.
@@ -35,7 +35,22 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 
 Hip Hop, Trap, Afro House, Neo Soul, Indie Pop, Techno, Ambient, Rock, Alternative Rock, Punk Rock, Electronic, Drum & Bass, Liquid DnB, House, UK Garage, Dubstep, Funk, Reggae and Cinematic.
 
-The five original visualizers remain, alongside **3D Nebula, 3D Terrain, 3D Torus, 3D City, 3D Vortex, 3D Crystal, Kaleidoscope and Silk Ribbons**. 3D scenes use perspective projection and animated geometry drawn to Canvas, so recording and image export work through the existing canvas pipeline without 3D libraries or a GPU requirement.
+The original 13 styles remain (Orbital, Spectrum, Waveform, Tunnel, Particles, 3D Nebula, 3D Terrain, 3D Torus, 3D City, 3D Vortex, 3D Crystal, Kaleidoscope and Silk Ribbons). Version 3.1 adds **3D Starflight, 3D Helix, 3D Audio Sphere, 3D Prism Palace, 3D Fractal Garden, Aurora Veils, Liquid Bloom, Circuit Rain, Solar Flare and Fractal Bloom**. 3D scenes use perspective projection and animated geometry drawn to Canvas, so recording and image export work through the existing canvas pipeline without 3D libraries or a GPU requirement.
+
+## Visual director
+
+Open stage 06 (Visualizer) and select **Change scene**:
+
+- **Single scene:** preserve the chosen visual for the entire video.
+- **Every beat / 2 beats / bar / 2 bars / 4 bars:** cuts exactly on the musical grid.
+- **Melody hits:** switch on the scheduled onsets of the lead and arpeggio, all pitched instruments, or one chosen melodic track. Mute/solo and arrangement settings are respected.
+- **Kick / snare hits:** switch on drum transients scheduled by the sequencer.
+- **Song section changes:** change at the start of a new song section.
+- **Smart director:** combine section boundaries, two-bar phrases and strong melody hits in energetic sections.
+
+Choose all scenes, 3D-only, 2D-only or a custom collection. Select seeded shuffle or cycle order; use New scene order for another deterministic sequence. The first scene follows the selected style if it belongs to the collection. Minimum hit spacing prevents rapid changes, and a very short threshold groups virtually simultaneous hits. Hard cut, crossfade, dip and zoom blend transitions are available; transitions shorten automatically for frequent cuts. Optional accent rotation creates a changing color palette.
+
+The cue timeline lists upcoming scenes, while the preview shows the current scene and upcoming cut. Idle preview demonstrates the song clock using simulated spectrum data; actual playback and video capture use the real audio analyser. The same arrangement and seeded director are used throughout recording. A short video preview lets you test the director before recording the entire track. Existing projects preserve their single-scene setting unless you enable the director.
 
 ## Run locally
 
@@ -60,7 +75,7 @@ Upload `index.html` to a Cloudflare static asset Worker, or upload the folder on
 
 ## Limitations and privacy
 
-All composition, synthesis, audio processing and exports are local. Project data autosaves in localStorage; export a JSON backup before clearing browser data. Audio render duration depends on the device and project size; dense 12-track projects with chorus and reverb can take longer to render. The guitar, drum and other instruments are procedural approximations, not recorded instrument libraries. Mixer meters indicate pattern activity, not measured per-channel audio amplitude. Mastering uses a basic DSP chain rather than certified LUFS/true peak. Stems omit the master chain. Video capture codec support varies; Chrome/Edge recommended. Keep the tab open and visible, stop recording to save an early clip. Full audio sample import, VST/plugin hosting, multitrack recording and collaboration are not implemented.
+All composition, synthesis, audio processing and exports are local. Project data autosaves in localStorage; export a JSON backup before clearing browser data. Audio render duration depends on the device and project size; dense 12-track projects with chorus and reverb can take longer to render. The guitar, drum and other instruments are procedural approximations, not recorded instrument libraries. Mixer meters indicate pattern activity, not measured per-channel audio amplitude. Mastering uses a basic DSP chain rather than certified LUFS/true peak. Stems omit the master chain. Video capture codec support and frame rate vary by browser/device; Chrome/Edge recommended. Complex visuals and transitions may require a lower detail setting on slower devices. Keep the tab open and visible, stop recording to save an early clip. Full audio sample import, VST/plugin hosting, multitrack recording and collaboration are not implemented.
 
 ## Contribute
 
