@@ -1,0 +1,11 @@
+// Local development QA only. Requires Playwright and Chromium, neither used by the app.
+const fs=require('node:fs'), path=require('node:path'), {chromium}=require('playwright');
+(async()=>{const [file,out,...genres]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+try{const page=await browser.newPage({viewport:{width:1440,height:960}});page.on('pageerror',e=>console.error(e.message));
+await page.goto('file://'+path.resolve(file)+'?demo=1');const seed=987234;
+for(const genre of genres){const cfg={genre,seed,bars:16,bank:process.env.SF2||''};if(cfg.bank){await page.setInputFiles('#soundfontFile',cfg.bank);await page.waitForFunction(()=>typeof sampleBank!=='undefined'&&sampleBank!==null,{timeout:20000});}
+const begin=Date.now();const meta=await page.evaluate(async({genre,seed,bars,bank})=>{P=init();Object.assign(P,{genre,seed,bars,bpm:genres[genre].bpm,swing:genres[genre].swing,complexity:86,key:0,scale:'minor',palette:'genre'});generatePatterns();generateProgression();arrange();presetMix();if(typeof applyFullMix==='function')applyFullMix(P);else P.master={gain:.85,threshold:-19,ratio:3,low:.5,high:1.5,normalize:true};if(bank&&typeof sampleBank!=='undefined')P.soundfont=true;
+const b=await renderAudio(P);const stats=measure(b);const blob=wav(b);window.__wav=new Uint8Array(await blob.arrayBuffer());return {genre,seed,bars,duration:b.duration,eventCount:events(P).length,voices:P.mix.map(m=>m.voice),sections:P.arr.map(a=>a.section),...stats,bytes:window.__wav.length,bank:bank?true:false}},cfg);
+const filename=path.join(out,genre.replace(/[^a-z0-9]+/gi,'_')+'.wav');let fd=fs.openSync(filename,'w');for(let ptr=0;ptr<meta.bytes;ptr+=524288){const b64=await page.evaluate(({ptr})=>{let s='',b=window.__wav.subarray(ptr,ptr+524288);for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return btoa(s)},{ptr});fs.writeSync(fd,Buffer.from(b64,'base64'));}fs.closeSync(fd);meta.seconds=(Date.now()-begin)/1000;console.log(JSON.stringify(meta));fs.writeFileSync(filename+'.json',JSON.stringify(meta,null,2));}
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
