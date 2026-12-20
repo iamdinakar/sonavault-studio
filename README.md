@@ -19,7 +19,7 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 
 **Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
-## v3.2 workflow
+## v3.2.1 workflow
 
 1. **Compose:** choose one of 27 genres, root, scale, tempo, swing and complexity. Choose a song form and sound palette. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
 2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. Choose Genre-aware song, Club / drops, Progressive journey, or Cinematic score. Section-relative harmonic phrases, motif variation, call-and-response, cadence notes, selective fills, voice leading and energy-based automation create deliberate development. Click individual harmony cells to override the root in a particular bar.
@@ -30,6 +30,14 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 7. **Export:** 44.1 kHz stereo, 16-bit WAV; MIDI notes, drums and CC automation on eight pitched channels (DAW mapping may vary); 12 individual stereo WAV stems in a ZIP (120-second limit); portable JSON project; PNG or music video.
 
 **Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.2 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
+
+## Version 3.2.1
+
+- Song section lengths are allocated together so even short arrangements retain a proper finale or second drop.
+- Responsive project controls fit long song-form and sound-palette labels.
+- Instrument preparation periodically yields to keep the UI responsive, reports preparation/rendering progress and reuses a bounded 24 MiB cache of procedural instrument buffers across renders.
+- [Try a fresh demo](https://sonavault-studio.netly.workers.dev/?demo=1) without reading or overwriting the locally saved project. Use Backup to download demo projects.
+- Run the dependency-free regression checks with `node tests/smoke.cjs`. They exercise 2,268 generated song configurations, note events, director timing, instrument models and canvas geometry; this is not a substitute for actual browser/audio testing.
 
 ## Genres and visuals
 
