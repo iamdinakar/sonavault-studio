@@ -10,27 +10,42 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 
 ### Highlights
 
-- **Procedural music generation:** 27 genres, evolving song sections, harmonies, groove variations and humanized timing.
+- **Procedural music generation:** 36 genres, evolving song sections, harmonies, groove variations and humanized timing.
 - **Browser DAW workflow:** a 12-track step sequencer, piano roll, arrangement timeline and 84 editable automation lanes.
 - **Sound synthesis and effects:** synthesized drums, physical-model guitar and bass, FM keys, strings, pads, Reese bass and more; filter resonance, compression, chorus, tremolo, delay, reverb, saturation and sidechain ducking.
-- **Mixing and mastering:** channel mixer, master dynamics and peak-normalized export.
-- **Audio visualizer:** 35 reactive visual styles including 17 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
+- **Mixing and mastering:** channel mixer, master dynamics, gated loudness estimation and peak-guarded export.
+- **Audio visualizer:** 43 reactive visual styles including 22 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
 - **Open export formats:** WAV, MIDI, stems, JSON projects, PNG and supported video formats.
 
 **Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
-## v3.2.1 workflow
+## v3.3.1 workflow
 
-1. **Compose:** choose one of 27 genres, root, scale, tempo, swing and complexity. Choose a song form and sound palette. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
+1. **Compose:** choose one of 36 genres, root, scale, tempo, swing and complexity. Choose a song form and sound palette. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
 2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. Choose Genre-aware song, Club / drops, Progressive journey, or Cinematic score. Section-relative harmonic phrases, motif variation, call-and-response, cadence notes, selective fills, voice leading and energy-based automation create deliberate development. Click individual harmony cells to override the root in a particular bar.
 3. **Automate:** in Arrangement, choose a track and parameter. Draw or enter points for each bar; seven automation lanes per instrument (gain, filter, pan, delay, reverb, resonance and chorus) interpolate across bars. Generate, rise, fall, wave and reset controls. 
-4. **Sound design:** select from 46 pitched presets (including the classic preset) or 11 drum-kit presets (including classic), audition an individual instrument and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Pianos, mallets and plucked instruments use cached velocity-layer additive samples with distinct harmonic envelopes and inharmonic partials. Winds, bowed strings, brass, choir and evolving synths use harmonic spectral models, vibrato, body resonance, and animated filters; guitar and bass use synthesized plucked strings. All audio is synthesized, not recorded samples, and acoustic emulations are approximations.
-5. **Mix/master:** channel level, pan, mute/solo; master EQ, dynamics, output gain and optional peak normalization.
-6. **Visualize:** choose one of 35 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
+4. **Sound design:** select from 59 pitched presets (including the classic preset) or 11 drum-kit presets (including classic), audition an individual instrument and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Pianos, mallets and plucked instruments use cached velocity-layer additive samples with distinct harmonic envelopes and inharmonic partials. Winds, bowed strings, brass, choir and evolving synths use harmonic spectral models, vibrato, body resonance, and animated filters; guitar and bass use synthesized plucked strings. The built-in instruments are original procedural models, not recordings; acoustic emulations remain approximations. Optionally load your own uncompressed GM SoundFont (.sf2) from Effects to use recorded multisamples on compatible acoustic instrument and drum presets.
+5. **Mix/master:** channel level, pan, mute/solo; master EQ, dynamics, output gain and four optional loudness targets with estimated LUFS and conservative peak guarding.
+6. **Visualize:** choose one of 43 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
 7. **Export:** 44.1 kHz stereo, 16-bit WAV; MIDI notes, drums and CC automation on eight pitched channels (DAW mapping may vary); 12 individual stereo WAV stems in a ZIP (120-second limit); portable JSON project; PNG or music video.
 
-**Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.2 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
+**Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.3 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
 
+## Version 3.3.1 — Audio balance & stereo depth
+
+- Reduced low-end masking, raised lead and harmony levels, widened the mid/high side signal while keeping bass centered, and added editable stereo width in Mastering. The updated default mix includes a gentle low shelf and high shelf. Preserves existing project settings until choosing a new performance mode or regenerating.
+- Verified real 44.1 kHz stereo WAV export from the hosted studio and a 136-preset local SoundFont; added defensive SF2 limits and current sound engine indicator.
+
+## Version 3.3 — Studio performance
+
+- Studio performance, Live ensemble and Electronic precision modes add chord-aware melodic motifs, registral voice leading, counterpoint with breathing room, phrased bass lines and articulation. Classic mode preserves earlier pattern interpretation; manual edited notes are not rewritten.
+- 36 genre presets (adds R&B, Bossa Nova, Progressive Rock, Post Rock, Future Garage, Deep House, Downtempo, Afrobeats and Folk), 59 pitched presets and 11 kits.
+- Original round-robin modal percussion models, frequency-conscious channel EQ, filtered delay, improved stereo room impulse, section-entry risers, impact and fill transitions, and updated gain staging. Four loudness targets (-18, -16, -14, -11 LUFS estimated) with a lookahead peak envelope and conservative interpolated peak guard. Actual LUFS varies with the material and limiting; this isn't a certified true-peak meter.
+- Local SoundFont 2 support: load an uncompressed .sf2 bank (max 128 MB) from Effects. Compatible General MIDI presets use sample key/velocity zones, basic tuning, loops, filter and volume envelope; missing/unsupported patches or electronic sounds fall back to original synthesis. Complex modulators, SF3 compression and all SoundFont features are not supported. Banks are session-only, remain on-device, and are not included in project backups or the MIT source. Use a bank whose license fits your intended release.
+- Eight new original visual scenes: Chromatic Dunes, Kinetic Cubes, Jellyfish, Asteroid Belt, Ribbon Lattice, Prismatic Rain, Spectrum Petri Dish and Spectral Typography. All work with the existing beat/bar/section director.
+- Existing saved projects retain classic performance mode on migration; choose a new performance mode or regenerate. New projects default to Studio performance. The app remains dependency-free and offline-capable.
+- QA: `node tests/smoke.cjs`, `node tests/production.cjs /path/to/your/test.sf2`. Optional real-browser WAV harness: `CHROMIUM=/path/to/chromium node tests/render.cjs index.html ./qa "Jazz Fusion" "Alternative Rock" "Drum & Bass"` (requires developer-installed Playwright and Chromium; no runtime dependencies).
+ 
 ## Version 3.2.1
 
 - Song section lengths are allocated together so even short arrangements retain a proper finale or second drop.
