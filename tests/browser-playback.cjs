@@ -1,0 +1,23 @@
+// Real browser-engine QA. No project data, audio files, or network access required.
+// Usage: node tests/browser-playback.cjs chromium|webkit [index.html]
+const assert=require('node:assert/strict');
+const {chromium,webkit}=require('playwright');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+(async()=>{
+ const kind=process.argv[2]||'chromium';assert.ok(['chromium','webkit'].includes(kind));
+ const opts=kind==='chromium'&&process.env.CHROMIUM?{headless:true,executablePath:process.env.CHROMIUM,args:['--no-sandbox','--disable-dev-shm-usage']}:{headless:true};
+ const browser=await (kind==='webkit'?webkit:chromium).launch(opts);
+ const page=await browser.newPage({viewport:{width:1440,height:960}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ try{
+  // Simulate a browser without the optional recording node, which must not prevent listening.
+  await page.addInitScript(()=>{let C=window.AudioContext||window.webkitAudioContext;if(C)C.prototype.createMediaStreamDestination=function(){throw Error('Capture unsupported in this fixture')}});
+  await page.route(/^https?:\/\//,route=>route.abort());
+  await page.goto(pathToFileURL(path.resolve(process.argv[3]||'index.html')).href+'?demo=1');
+  async function setup(bars,master){await page.evaluate(({bars,master})=>{P=init();Object.assign(P,{bars,bpm:120,seed:13234});generatePatterns();generateProgression();arrange();presetMix();if(typeof applyFullMix==='function')applyFullMix(P);if(master)P.master.fx=masterFXPreset('Analog Warmth');changed();show(3)},{bars,master})}
+  async function verify(button,preview){let started=Date.now();await page.locator(button).click();await page.waitForFunction(()=>playing&&ctx?.state==='running',null,{timeout:120000});let result=await page.evaluate(async()=>{let max=0,a=new Float32Array(2048);for(let i=0;i<20;i++){graph.analyser.getFloatTimeDomainData(a);for(let v of a)max=Math.max(max,Math.abs(v));await new Promise(r=>setTimeout(r,35))}let b=source.buffer,stats=measure(b),header=new Uint8Array(await wav(b).slice(0,12).arrayBuffer());return {bars:playProject.bars,projectBars:P.bars,peak:max,rms:stats.rms,bufferPeak:stats.peak,duration:b.duration,wav:String.fromCharCode(...header),recordingNode:!!graph.recDest,clock:$('clock').textContent}});assert.equal(result.bars,4);assert.equal(result.projectBars,preview?8:4);assert.ok(result.peak>.00001&&result.rms>.00001&&result.bufferPeak>0);assert.ok(result.wav.startsWith('RIFF')&&result.wav.endsWith('WAVE'));assert.equal(result.recordingNode,false);assert.notEqual(result.clock,'01:01:01');await page.locator('#stop').click();await page.waitForFunction(()=>!playing&&source===null);console.log(JSON.stringify({kind,preview,seconds:(Date.now()-started)/1000,...result}));}
+  await setup(4,false);await verify('#play',false);
+  await setup(8,true);await verify('#playPreview',true);
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
