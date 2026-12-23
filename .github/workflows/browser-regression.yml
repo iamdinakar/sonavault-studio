@@ -28,7 +28,9 @@ jobs:
       - name: Verify playback, preview and audio export in a real browser engine
         env:
           NODE_PATH: ${{ runner.temp }}/sona-browser/node_modules
-        run: node tests/browser-playback.cjs ${{ matrix.browser }}
+        run: |
+          node tests/browser-playback.cjs ${{ matrix.browser }}
+          node tests/project-storage.cjs ${{ matrix.browser }}
   engine:
     runs-on: ubuntu-latest
     timeout-minutes: 10
