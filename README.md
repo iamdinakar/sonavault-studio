@@ -31,6 +31,12 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 
 **Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.3 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
 
+## Browser playback compatibility and release checks
+
+If a full song takes a while to prepare, the transport shows instrument, audio and mastering progress beside Play. **4-bar preview** auditions an unchanged project's first four bars without truncating the saved arrangement. If the browser pauses audio, click Play again; the rendered full mix is cached until the project changes. Playback does not depend on video capture support. A silent render reports its state rather than pretending to play.
+
+The browser regression workflow checks actual Play/Stop, nonzero analyser output, stereo WAV output and the four-bar master FX preview in both Chromium and WebKit, plus existing procedural regression suites. This Linux WebKit check is not a substitute for a macOS Safari test. Test-only dependencies do not ship with the app. Do not deploy unverified changes.
+
 ## Version 3.4 — Master bus & automatic creative collections
 
 ### Master / main output
