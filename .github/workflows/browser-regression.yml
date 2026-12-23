@@ -1,0 +1,40 @@
+name: Browser playback regression
+on:
+  pull_request:
+    paths: ['index.html', 'tests/**', '.github/workflows/browser-regression.yml']
+  push:
+    branches: [main]
+    paths: ['index.html', 'tests/**', '.github/workflows/browser-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned test-only browser harness
+        run: |
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/sona-browser" playwright@1.62.1
+          node "$RUNNER_TEMP/sona-browser/node_modules/playwright/cli.js" install --with-deps ${{ matrix.browser }}
+      - name: Verify playback, preview and audio export in a real browser engine
+        env:
+          NODE_PATH: ${{ runner.temp }}/sona-browser/node_modules
+        run: node tests/browser-playback.cjs ${{ matrix.browser }}
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tests/smoke.cjs && node tests/production.cjs && node tests/master-catalog.cjs
