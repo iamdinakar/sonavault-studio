@@ -14,22 +14,53 @@ Built for beatmakers, independent musicians, electronic music producers, creativ
 - **Browser DAW workflow:** a 12-track step sequencer, piano roll, arrangement timeline and 84 editable automation lanes.
 - **Sound synthesis and effects:** synthesized drums, physical-model guitar and bass, FM keys, strings, pads, Reese bass and more; filter resonance, compression, chorus, tremolo, delay, reverb, saturation and sidechain ducking.
 - **Mixing and mastering:** channel mixer, master dynamics, gated loudness estimation and peak-guarded export.
-- **Audio visualizer:** 43 reactive visual styles including 22 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
+- **Audio visualizer:** 44 reactive visual styles including 23 perspective-rendered 3D scenes, a music-synchronized scene director, transitions, motion/detail/color controls and video recording with the music.
 - **Open export formats:** WAV, MIDI, stems, JSON projects, PNG and supported video formats.
 
 **Built with:** JavaScript, Web Audio API, Canvas and MediaRecorder. Local-first, dependency-free and easy to self-host.
 
-## v3.3.1 workflow
+## v3.4 workflow
 
 1. **Compose:** choose one of 36 genres, root, scale, tempo, swing and complexity. Choose a song form and sound palette. Generate eight pattern variations across 12 tracks (Groove, Fill, Hook, Break, Intro, Build, Drop, Outro). Edit the 16-step grid and piano roll; adjust note velocity, gate, ratchets, microtiming and chord voicings (including power fifths). Audition a one-bar loop.
 2. **Arrange:** configure 8–64 bars and per-bar pattern/clip selections. Choose Genre-aware song, Club / drops, Progressive journey, or Cinematic score. Section-relative harmonic phrases, motif variation, call-and-response, cadence notes, selective fills, voice leading and energy-based automation create deliberate development. Click individual harmony cells to override the root in a particular bar.
 3. **Automate:** in Arrangement, choose a track and parameter. Draw or enter points for each bar; seven automation lanes per instrument (gain, filter, pan, delay, reverb, resonance and chorus) interpolate across bars. Generate, rise, fall, wave and reset controls. 
 4. **Sound design:** select from 59 pitched presets (including the classic preset) or 11 drum-kit presets (including classic), audition an individual instrument and shape high/low-pass filters, resonance, saturation, compression, stereo chorus, tremolo, variable tempo-synced delay, reverb and kick-triggered ducking. Pianos, mallets and plucked instruments use cached velocity-layer additive samples with distinct harmonic envelopes and inharmonic partials. Winds, bowed strings, brass, choir and evolving synths use harmonic spectral models, vibrato, body resonance, and animated filters; guitar and bass use synthesized plucked strings. The built-in instruments are original procedural models, not recordings; acoustic emulations remain approximations. Optionally load your own uncompressed GM SoundFont (.sf2) from Effects to use recorded multisamples on compatible acoustic instrument and drum presets.
-5. **Mix/master:** channel level, pan, mute/solo; master EQ, dynamics, output gain and four optional loudness targets with estimated LUFS and conservative peak guarding.
-6. **Visualize:** choose one of 43 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
+5. **Mix/master:** channel level, pan, mute/solo; a separate stereo master strip, output level meter and global master FX rack; master EQ, dynamics, output gain and four optional loudness targets with estimated LUFS and conservative peak guarding.
+6. **Visualize:** choose one of 44 audio-reactive styles, colors, detail, motion speed and aspect ratios. Use the Visual director to switch styles on beats, bars, melodies, drums or sections. Record the canvas with audio in real time (WebM or MP4 when supported), or export a short first-4/8/16-bar preview.
 7. **Export:** 44.1 kHz stereo, 16-bit WAV; MIDI notes, drums and CC automation on eight pitched channels (DAW mapping may vary); 12 individual stereo WAV stems in a ZIP (120-second limit); portable JSON project; PNG or music video.
 
 **Generate full track replaces patterns, harmony, arrangement, automation, mix and mastering settings.** Complexity controls procedural note choices, voicings, density and transitions at generation time. Edits are included on the next playback or render. Stop and restart to audition changes. Existing v1–v3.1 projects migrate on opening, preserving their pattern data, arrangement and selected sounds. Click Generate full track for the v3.3 sound and arrangement engine; choosing a sound palette resets the selected channel sounds and mix settings. The Developed harmony & phrase variation switch enables the new composer on older projects and regenerates the arrangement. The Arrangement page includes a switch for seeded bar-to-bar humanization.
+
+## Version 3.4 — Master bus & automatic creative collections
+
+### Master / main output
+
+The twelve musical channels and their sends feed one master stereo bus. In Effects, choose **Master / entire mix**, or use the new master strip in Mixing. The bypassable global effects rack is independent of individual channels and is placed before existing master EQ, compressor, output gain and limiter.
+
+- Seven presets (including Clean/bypass), high/low-pass and resonance, saturation, chorus, beat modulation, tempo echo, filtered feedback and stereo reverb.
+- Optional phrase-aware master filter rise, beat-synced filter pulse or breakdown wash automation. Global automation follows the actual song form and tempo.
+- Master processing is included in playback, final WAV and video soundtrack. Individual channel stems remain separate from global master processing. Enabled racks extend the render tail to 3.2 s with a fade and conservative sample-peak guard.
+- Old projects and new projects start with the rack bypassed. It is preserved by Auto master and sound-palette changes; explicitly select a rack preset or enable it.
+
+### Weekly creative collections
+
+Open **Fresh music & visual collections**. Every UTC Monday, eight original seeded music/visual collections are generated from the same procedural engine, with distinct genres, song forms, tempos, keys, arrangements, sounds and visual geometry recipes. **Load song** explicitly replaces the current music after confirmation; **Apply visuals** is independent of the music. No remote executable code, external samples, paid APIs, model API keys, or user project data are used.
+
+**3D Generative Atlas** adds six algorithmic shape families (orb, torus, ribbon, lattice, spire, vortex), editable symmetry, depth and twist. Seeded geometry, movement, color and director transitions are reproducible in project exports.
+
+### Automatic publishing & guardrails
+
+The public repository includes `.github/workflows/weekly-catalog.yml` (UTC Mondays, 08:23) and a manual workflow dispatch. It runs on a standard public GitHub Actions runner, derives the collection using dependency-free Node.js and the same in-browser composition engine, validates the manifest, and tests song events, visual geometry and master effects. It may commit only `packs/catalog.json`; it does not rewrite the source, install dependencies, publish external media or require Cloudflare/API tokens. The existing hosted app reads the current small public catalog from GitHub; an inaccessible, stale or invalid manifest falls back to deterministic local generation. Local weekly generation still works if GitHub pauses the workflow or a clock/network issue occurs. GitHub Actions scheduling and raw file delivery can be delayed; a current published catalog is not necessary to use the app.
+
+To regenerate and check locally:
+
+```sh
+node scripts/refresh-catalog.cjs
+node tests/master-catalog.cjs
+node tests/production.cjs
+```
+
+To pause repository publishing, disable the weekly workflow in GitHub Actions. Local generation continues automatically. Core code releases are still maintainer-controlled; the unattended publisher only changes validated preset data. Public catalog updates do not replace saved projects or transfer generated audio.
 
 ## Version 3.3.1 — Audio balance & stereo depth
 
