@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "license": "MIT",
+  "week": "2026-12-21",
+  "packs": [
+    {
+      "id": "2026-12-21-1",
+      "name": "Amber Current",
+      "genre": "Jazz Fusion",
+      "seed": 1420867234,
+      "bpm": 117,
+      "swing": 32,
+      "key": 2,
+      "scale": "major",
+      "bars": 16,
+      "complexity": 77,
+      "form": "song",
+      "palette": "hybrid",
+      "production": "live",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#f0a4ff",
+        "bg": "#171023",
+        "detail": 82,
+        "motion": 0.88,
+        "colorShift": 57,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "3D Asteroid Belt",
+          "Liquid Bloom",
+          "3D Helix"
+        ],
+        "transition": "zoom",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "torus",
+          "seed": 64946598,
+          "symmetry": 11,
+          "depth": 1.19,
+          "twist": 1.54
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-2",
+      "name": "Lunar Pulse",
+      "genre": "Downtempo",
+      "seed": 123433260,
+      "bpm": 85,
+      "swing": 14,
+      "key": 9,
+      "scale": "dorian",
+      "bars": 24,
+      "complexity": 86,
+      "form": "journey",
+      "palette": "electronic",
+      "production": "studio",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#f0a4ff",
+        "bg": "#171023",
+        "detail": 72,
+        "motion": 0.72,
+        "colorShift": 64,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "Solar Flare",
+          "Particles",
+          "Nebula Clouds"
+        ],
+        "transition": "zoom",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "ribbon",
+          "seed": 937434338,
+          "symmetry": 4,
+          "depth": 1.24,
+          "twist": 1.33
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-3",
+      "name": "Silver Echo",
+      "genre": "Electronic",
+      "seed": 1250568201,
+      "bpm": 121,
+      "swing": 2,
+      "key": 9,
+      "scale": "phrygian",
+      "bars": 24,
+      "complexity": 75,
+      "form": "club",
+      "palette": "electronic",
+      "production": "studio",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#c6ff75",
+        "bg": "#0b1215",
+        "detail": 91,
+        "motion": 1.02,
+        "colorShift": 45,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "Particles",
+          "Orbital",
+          "3D Vortex"
+        ],
+        "transition": "zoom",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "lattice",
+          "seed": 2050402323,
+          "symmetry": 5,
+          "depth": 1.23,
+          "twist": 2.92
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-4",
+      "name": "Neon Transit",
+      "genre": "Disco",
+      "seed": 1862850326,
+      "bpm": 121,
+      "swing": 9,
+      "key": 5,
+      "scale": "minor",
+      "bars": 24,
+      "complexity": 93,
+      "form": "score",
+      "palette": "organic",
+      "production": "live",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#c6ff75",
+        "bg": "#0b1215",
+        "detail": 63,
+        "motion": 0.84,
+        "colorShift": 65,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "3D Asteroid Belt",
+          "3D Crystal",
+          "Orbital"
+        ],
+        "transition": "crossfade",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "spire",
+          "seed": 973526769,
+          "symmetry": 7,
+          "depth": 1.26,
+          "twist": 1.65
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-5",
+      "name": "Midnight Afterglow",
+      "genre": "Future Garage",
+      "seed": 84957689,
+      "bpm": 128,
+      "swing": 25,
+      "key": 7,
+      "scale": "phrygian",
+      "bars": 32,
+      "complexity": 89,
+      "form": "journey",
+      "palette": "electronic",
+      "production": "studio",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#fff08c",
+        "bg": "#1a1410",
+        "detail": 84,
+        "motion": 1.26,
+        "colorShift": 45,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "3D Spectral Canyon",
+          "Solar Flare",
+          "3D Kinetic Cubes"
+        ],
+        "transition": "zoom",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "vortex",
+          "seed": 967010604,
+          "symmetry": 10,
+          "depth": 0.92,
+          "twist": 0.85
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-6",
+      "name": "Violet Dunes",
+      "genre": "Indie Pop",
+      "seed": 712088781,
+      "bpm": 111,
+      "swing": 6,
+      "key": 3,
+      "scale": "pentatonic",
+      "bars": 32,
+      "complexity": 87,
+      "form": "song",
+      "palette": "hybrid",
+      "production": "live",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#9eaaff",
+        "bg": "#0d1029",
+        "detail": 56,
+        "motion": 1.42,
+        "colorShift": 77,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "Fractal Bloom",
+          "Orbital",
+          "3D Neon Cathedral"
+        ],
+        "transition": "zoom",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "orb",
+          "seed": 1759880434,
+          "symmetry": 11,
+          "depth": 0.88,
+          "twist": 0.6
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-7",
+      "name": "Lunar Cove",
+      "genre": "Post Rock",
+      "seed": 1941688907,
+      "bpm": 101,
+      "swing": 3,
+      "key": 11,
+      "scale": "phrygian",
+      "bars": 32,
+      "complexity": 80,
+      "form": "song",
+      "palette": "genre",
+      "production": "live",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#c6ff75",
+        "bg": "#0b1215",
+        "detail": 89,
+        "motion": 1.37,
+        "colorShift": 50,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "Spectrum Petri Dish",
+          "3D Crystal",
+          "Fractal Bloom"
+        ],
+        "transition": "crossfade",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "torus",
+          "seed": 397907155,
+          "symmetry": 9,
+          "depth": 1.21,
+          "twist": 3.35
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-8",
+      "name": "Lunar Dunes",
+      "genre": "Deep House",
+      "seed": 1710107622,
+      "bpm": 120,
+      "swing": 17,
+      "key": 7,
+      "scale": "pentatonic",
+      "bars": 32,
+      "complexity": 83,
+      "form": "journey",
+      "palette": "electronic",
+      "production": "tight",
+      "visual": {
+        "style": "3D Generative Atlas",
+        "color": "#f0a4ff",
+        "bg": "#171023",
+        "detail": 79,
+        "motion": 0.73,
+        "colorShift": 48,
+        "director": "smart",
+        "pool": "custom",
+        "custom": [
+          "3D Generative Atlas",
+          "3D Chromatic Dunes",
+          "Silk Ribbons",
+          "3D Starflight"
+        ],
+        "transition": "crossfade",
+        "fade": 0.18,
+        "recipe": {
+          "shape": "ribbon",
+          "seed": 1792188859,
+          "symmetry": 7,
+          "depth": 0.83,
+          "twist": 1.13
+        }
+      }
+    }
+  ]
+}
