@@ -1,47 +1,70 @@
-name: Weekly original music and visual catalog
+name: Weekly tested sound and visual library
 on:
   schedule:
     - cron: '23 8 * * 1'
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/weekly-catalog.yml'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: sonavault-weekly-catalog
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.event.repository.private == false
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30
     steps:
-      - name: Check out default branch
+      - name: Check out exact default branch commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: main
-          fetch-depth: 1
-      - name: Generate and validate original content
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prepare candidate and run engine tests
         run: |
           node scripts/refresh-catalog.cjs
-          node tests/master-catalog.cjs
+          node scripts/refresh-library.cjs
+          node tests/smoke.cjs
           node tests/production.cjs
-      - name: Publish only the data catalog
+          node tests/master-catalog.cjs
+          node tests/expansion.cjs
+      - name: Install pinned browser QA harness
+        run: |
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/sona-browser" playwright@1.62.1
+          node "$RUNNER_TEMP/sona-browser/node_modules/playwright/cli.js" install --with-deps chromium webkit
+      - name: Gate on both real browser engines
+        env:
+          NODE_PATH: ${{ runner.temp }}/sona-browser/node_modules
+        run: |
+          for browser in chromium webkit; do
+            node tests/browser-playback.cjs "$browser"
+            node tests/project-storage.cjs "$browser"
+            node tests/browser-release.cjs "$browser"
+          done
+      - name: Publish only verified manifests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- packs/catalog.json; then
-            echo "The weekly collection is already current."
+          if git diff --quiet -- packs/catalog.json packs/library.json; then
+            echo "The weekly library is already current."
             exit 0
           fi
-          # Restrict autonomous changes to this one JSON data file.
-          if [[ "$(git diff --name-only)" != "packs/catalog.json" ]]; then
-            echo "Unexpected changed paths; refusing to publish."
+          while IFS= read -r p; do
+            case "$p" in packs/catalog.json|packs/library.json) ;; *) echo "Unexpected changed path: $p"; exit 1 ;; esac
+          done < <(git diff --name-only)
+          if [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+            echo "Unexpected new paths; refusing publication."
             exit 1
           fi
           git config user.name "sonavault-catalog[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- packs/catalog.json
-          git commit -m "Refresh original weekly music and visual collections"
-          git push origin HEAD:main
+          git add -- packs/catalog.json packs/library.json
+          git commit -m "Publish verified weekly sound and visual library"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push origin HEAD:main
