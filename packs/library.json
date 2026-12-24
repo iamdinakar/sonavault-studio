@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "license": "MIT",
+  "engine": "original-procedural-v1",
+  "releases": [
+    {
+      "week": "2026-12-21",
+      "digest": "e81216f5",
+      "instruments": 10,
+      "effects": 6,
+      "visuals": 6
+    }
+  ]
+}

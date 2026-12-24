@@ -1,0 +1,21 @@
+// Pure deterministic and DSP regression tests (no dependencies).
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{createEngine}=require('../scripts/content-engine.cjs');
+const e=createEngine();e.ctx.manifest=JSON.parse(fs.readFileSync(path.join(__dirname,'../packs/library.json'),'utf8'));
+e.run(`(()=>{
+const current=manifest.releases.at(-1).week;assert(validateLibraryManifest(manifest,current));const initial=JSON.stringify(P);
+let malformed=structuredClone(manifest);malformed.releases[0].digest='malicious';assert(!validateLibraryManifest(malformed,current));malformed=structuredClone(manifest);malformed.extra='eval';assert(!validateLibraryManifest(malformed,current));malformed=structuredClone(manifest);malformed.releases.push(malformed.releases[0]);assert(!validateLibraryManifest(malformed,current));assert(!validateLibraryManifest(manifest,'2026-12-14'));
+const weeks=[...new Set([...manifest.releases.map(x=>x.week),...Array.from({length:32},(_,i)=>weekStart(new Date(Date.parse(LIBRARY_START)+604800000*i)))])];
+let signatures=new Set(),ids=new Set(),roles=new Set(),shapes=new Set(),ins=0,fx=0,vis=0;
+const canvas=document.getElementById('visualizer').getContext('2d'),sp=new Uint8Array(1024).fill(115),wave=new Uint8Array(2048).fill(128);
+for(let w of weeks){const items=makeLibraryBatch(w);assert.equal(items.length,22);assert.equal(JSON.stringify(items),JSON.stringify(makeLibraryBatch(w)));for(const x of items){assert(!ids.has(x.id));ids.add(x.id);
+ if(x.kind==='instrument'){let p=x.patch,i=p.role==='pitched'?6:p.role;assert(patchValid(p,i));assert(!patchValid({...p,brightness:999},i));assert(!patchValid({...p,name:'<img>'},i));assert(!patchValid(p,i<4?6:0));assert.deepEqual(patchClean(p,i),p);let sig=p.role==='pitched'?JSON.stringify(Array.from(patchHarmonics(p,440,44100).imag)):JSON.stringify(Array.from(patchDrumPCM(p,22050).slice(100,420)));assert(!signatures.has(sig),'Duplicate sound signature');signatures.add(sig);roles.add(p.role==='pitched'?p.family:p.role);
+ if(p.role==='pitched'){for(let freq of [55,440,2200,7902]){let h=patchHarmonics(p,freq,44100);assert(h.imag.length>=2&&h.imag.length<=25&&h.imag.some(v=>v>0)&&h.imag.every(Number.isFinite));assert((h.imag.length-1)*freq<44100*.5)}}else{let a=patchDrumPCM(p,44100),peak=0,power=0;for(let y of a){assert(Number.isFinite(y));peak=Math.max(peak,Math.abs(y));power+=y*y}assert(peak>.035&&peak<.9&&Math.sqrt(power/a.length)>.005);assert(Math.abs(a[0])<1e-5&&Math.abs(a.at(-1))<.02)}
+ ins++;}else if(x.kind==='master'){assert.deepEqual(normalizeMasterFX(x.fx),{enabled:true,automation:x.fx.automation,...Object.fromEntries(Object.keys(masterFXFields).map(k=>[k,x.fx[k]]))});fx++}
+ else if(x.kind==='channel'){for(const [k,v] of Object.entries(x.fx)){assert(Number.isFinite(v));assert(k!=='gain'&&k!=='pan'&&k!=='voice');let limits={cutoff:[20,22000],highpass:[20,1800],resonance:[.1,12],drive:[0,1],reverb:[0,.7],delay:[0,.7],feedback:[0,.7],chorus:[0,.65],tremolo:[0,.8],delayDivision:[.125,1.5],comp:[0,1]}[k];assert(limits&&v>=limits[0]&&v<=limits[1])}fx++}
+ else {let v=normalizeDirector({...defaultViz,...x.viz});assert.equal(v.recipe.shape,x.viz.recipe.shape);assert.equal(v.custom.length,2);for(let t of [0,1.54])renderScene(canvas,640,360,t,sp,wave,.4,v.style,v.color,v.bg,v);shapes.add(v.recipe.shape);vis++}}
+}
+assert.equal(shapes.size,6);assert.equal(roles.size,11);assert.equal(JSON.stringify(P),initial,'Refresh must not alter project');assert(libraryAccept(manifest,'test'));assert.equal(libraryItems.length,manifest.releases.length*22);if(manifest.releases.length>1)assert(!libraryAccept(makeLibraryManifest([LIBRARY_START]),'rollback'));
+let patch=makeLibraryBatch(LIBRARY_START)[0].patch;P.mix[6].patch=patch;let saved=JSON.parse(JSON.stringify(P));assert(validate(saved));assert.deepEqual(JSON.parse(JSON.stringify(migrate(saved).mix[6].patch)),JSON.parse(JSON.stringify(patch)));saved.mix[6].patch.attack=999;assert(!migrate(saved).mix[6].patch);
+console.log(JSON.stringify({weeks:weeks.length,instruments:ins,effectChains:fx,visualRecipes:vis,uniqueSoundSignatures:signatures.size,shapeFamilies:shapes.size,patchFamilies:roles.size,projectCompatibility:'pass'}));
+})()`);
+console.log('Finite canvas operations:',e.canvasCalls());
