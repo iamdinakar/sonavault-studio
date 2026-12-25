@@ -169,3 +169,9 @@ The weekly workflow generates both candidate files, validates schema/ranges and 
 
 
 Playback uses the Dots native WAV fallback and protected project storage. Recording capture nodes are created only when recording, then disconnected on completion or failure. Both engines must pass playback, 32-bar rendering, library DSP/Canvas, and storage regressions before each automated catalog publication.
+
+## Version 3.5.1 — Lossless render performance
+
+Fast (default), Balanced and Responsive scheduling all retain the same 44.1 kHz full-quality DSP and note timing. A local background worker precomputes original modeled instrument PCM with the same mathematical algorithm and bounded caches; unsupported browsers fall back to the identical synchronous synthesis. Preview/full-mix buffers are reused when all audio-relevant project fields and the local SoundFont bank match, even if the name or visual recipe changes. Stop cancels graph preparation; an already-running native OfflineAudioContext render must finish before it can be discarded.
+
+The release workflow benchmarks immutable Dots and 3.5 builds against the current build in both browser engines, includes a 64-bar dense mix with simulated timer throttling, compares sample rate, duration, PCM, peak/RMS, tests warm-cache reuse and fails on performance regression. No paid API, additional runtime dependencies or server processing. Actual timings depend on device and browser resources.

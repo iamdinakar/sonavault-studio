@@ -14,12 +14,13 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Check out exact default branch commit
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -39,7 +40,10 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/sona-browser/node_modules
         run: |
+          git show 7b26f7d0a136622966cad53b0cffc33b1104ee5b:index.html > "$RUNNER_TEMP/sona-dots.html"
+          git show 4a54e026b2b74f7104f32a2c3ec5771989b43e25:index.html > "$RUNNER_TEMP/sona-v35.html"
           for browser in chromium webkit; do
+            node tests/browser-performance.cjs "$browser" "$RUNNER_TEMP/sona-dots.html" "$RUNNER_TEMP/sona-v35.html"
             node tests/browser-playback.cjs "$browser"
             node tests/project-storage.cjs "$browser"
             node tests/browser-release.cjs "$browser"
