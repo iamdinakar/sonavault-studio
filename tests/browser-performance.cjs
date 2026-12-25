@@ -22,7 +22,15 @@ const pages={dots:fs.readFileSync(old),previous:fs.readFileSync(previous),candid
      const originalTimeout=window.setTimeout.bind(window),realReport=reportStatus,timeline={};
      if(fixture.throttle)window.setTimeout=(fn,ms,...args)=>originalTimeout(fn,ms===0?200:ms,...args);
      let start=performance.now();reportStatus=msg=>{if(msg.startsWith('Preparing instruments')&&timeline.first===undefined)timeline.first=performance.now()-start;if(msg.startsWith('Rendering audio'))timeline.preparation=performance.now()-start;realReport(msg)};
-     busy=true;let b;try{b=await getMix()}finally{busy=false;window.setTimeout=originalTimeout;reportStatus=realReport}
+     // Test-only measurement of the native renderer; restore before warm/cache checks.
+     // No DSP, timing, sample-rate, patch, or production-source changes.
+     const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+     const nativeStart=Offline.prototype.startRendering;
+     Offline.prototype.startRendering=function(...args){
+      timeline.nativeStart=performance.now()-start;
+      return nativeStart.apply(this,args).then(buffer=>{timeline.nativeEnd=performance.now()-start;return buffer});
+     };
+     busy=true;let b;try{b=await getMix()}finally{Offline.prototype.startRendering=nativeStart;busy=false;window.setTimeout=originalTimeout;reportStatus=realReport}
      const total=performance.now()-start,stats=measure(b),pcm=[];for(let ch=0;ch<b.numberOfChannels;ch++){let a=b.getChannelData(ch);for(let j=0;j<4096;j++)pcm.push(a[Math.floor((j+.5)*a.length/4096)])}
      let warmStart=performance.now(),warm=await getMix(),cachedMs=performance.now()-warmStart;
      let cacheRetained=false,editInvalidated=false,previewReuse=false,worker=null;
@@ -32,9 +40,11 @@ const pages={dots:fs.readFileSync(old),previous:fs.readFileSync(previous),candid
       P.master.gain*=.9;changed();editInvalidated=renderCache===null;
       clearTimeout(prewarmTimer);worker={available:typeof Worker!=='undefined',failed:modelWorkerFailed,cacheBytes:instrumentCacheBytes};
      }
-     return {total,preparation:timeline.preparation??total,peak:stats.peak,rms:stats.rms,sampleRate:b.sampleRate,channels:b.numberOfChannels,length:b.length,pcm,cachedMs,cacheHit:warm===b,cacheRetained,editInvalidated,previewReuse,worker};
+     return {total,preparation:timeline.preparation??total,graphAndPreparationMs:timeline.nativeStart,nativeRenderMs:timeline.nativeEnd-timeline.nativeStart,postRenderMs:total-timeline.nativeEnd,peak:stats.peak,rms:stats.rms,sampleRate:b.sampleRate,channels:b.numberOfChannels,length:b.length,pcm,cachedMs,cacheHit:warm===b,cacheRetained,editInvalidated,previewReuse,worker};
     },{fixture,version});
     assert.deepEqual(errors,[],'Unexpected browser errors');
+    for(const phase of ['graphAndPreparationMs','nativeRenderMs','postRenderMs'])assert.ok(Number.isFinite(result[phase])&&result[phase]>=0,phase+' not measured');
+    assert.ok(Math.abs(result.graphAndPreparationMs+result.nativeRenderMs+result.postRenderMs-result.total)<1,'Render phase times inconsistent');
     assert.ok(result.peak>.01&&result.peak<1&&result.rms>.001,'Silent or clipped output');assert.equal(result.sampleRate,44100);assert.equal(result.channels,2);assert.ok(result.cacheHit&&result.cachedMs<1000);
     const {pcm,...summary}=result;console.log(JSON.stringify({kind,version,fixture,...summary}));return result
    }finally{await page.close()}
