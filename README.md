@@ -176,4 +176,4 @@ Fast (default), Balanced and Responsive scheduling all retain the same 44.1 kHz 
 
 The release workflow benchmarks immutable Dots and 3.5 builds against the current build in both browser engines, includes a 64-bar dense mix with simulated timer throttling, compares sample rate, duration, PCM, peak/RMS, tests warm-cache reuse and fails on performance regression. No paid API, additional runtime dependencies or server processing. Actual timings depend on device and browser resources.
 
-For larger arrangements the dry instrument sources render in bounded parallel per-track Web Audio contexts. The same full sample rate, note times, channel inserts, shared reverb and final master bus are retained; large memory footprints or unsupported contexts fall back to the original single-pass renderer.
+For larger arrangements the dry instrument sources render in bounded parallel per-track Web Audio contexts. The same full sample rate, note times, channel inserts, shared reverb and final master bus are retained; active SoundFont banks, large memory footprints or unsupported contexts use the original single-pass renderer to preserve channel layout and fidelity.

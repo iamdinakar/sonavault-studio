@@ -716,9 +716,9 @@ let channels=p.mix.map((m,i)=>{if(!activeTracks.has(i))return null;let input=c.c
 const patches=p.mix.map(compilePatch);renderPatchPlans.set(c,patches);
  // Each original dry instrument track is independent before the channel's effects.
  // Render it at exactly the final sample rate / clock, then preserve the original shared FX bus.
- // SoundFont zones may be stereo; procedural source graphs are mono. Bound total dry buffers.
- const dryCh=bank&&p.soundfont?2:1,dryBytes=Math.ceil(duration*SR)*dryCh*4*activeTracks.size;
- split=partition&&only<0&&p.bars>=16&&evs.length>=250&&activeTracks.size>=3&&dryBytes<=320*1024*1024;
+ // SoundFont zones may change the native channel layout; retain the original graph when a bank is active.
+ const dryCh=1,dryBytes=Math.ceil(duration*SR)*dryCh*4*activeTracks.size;
+ split=partition&&!(bank&&p.soundfont)&&only<0&&p.bars>=16&&evs.length>=250&&activeTracks.size>=3&&dryBytes<=320*1024*1024;
  let dryContexts=null;
  if(split){const stringPlan=new Map();dryContexts=channels.map((channel,i)=>{if(!channel)return null;const track=new Offline(dryCh,Math.ceil(duration*SR),SR);renderPatchPlans.set(track,patches);stringBuffers.set(track,stringPlan);return track})}
  if(busy)reportStatus('Preparing instrument samples…');await prepareModelSamples(p,evs,bank,patches);checkRenderCancelled(job);let n=makeNoise(c,p.seed),sliceStart=performance.now(),lastProgress=-1;
@@ -731,9 +731,10 @@ if(split){
    let completed=0;
    if(busy)reportStatus('Rendering audio… 0/'+tracks.length+' tracks');
    for(let from=0;from<tracks.length;from+=concurrency){checkRenderCancelled(job);const batch=tracks.slice(from,from+concurrency);
-    const rendered=await Promise.all(batch.map(async i=>{const b=await dryContexts[i].startRendering();if(busy&&!job.cancelled)reportStatus('Rendering audio… '+(++completed)+'/'+tracks.length+' tracks');return {i,b}}));
+    const outcomes=await Promise.allSettled(batch.map(async i=>{const b=await dryContexts[i].startRendering();if(busy&&!job.cancelled)reportStatus('Rendering audio… '+(++completed)+'/'+tracks.length+' tracks');return {i,b}}));
     checkRenderCancelled(job);
-    for(const {i,b} of rendered){let src=c.createBufferSource();src.buffer=b;src.connect(channels[i]);src.start(0);dryContexts[i]=null}
+    const failed=outcomes.find(x=>x.status==='rejected');if(failed)throw failed.reason;
+    for(const {value:{i,b}} of outcomes){let src=c.createBufferSource();src.buffer=b;src.connect(channels[i]);src.start(0);dryContexts[i]=null}
     await renderYield();
    }
  }
