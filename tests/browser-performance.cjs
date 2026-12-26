@@ -21,7 +21,7 @@ const pages={dots:fs.readFileSync(old),previous:fs.readFileSync(previous),candid
      if(fixture.dense){P.mix[5].voice='Celesta';P.mix[8].voice='Nylon guitar';P.mix[9].voice='Wurlitzer';let patches=makeLibraryBatch('2026-12-21');P.mix[6].patch=patches[0].patch;P.mix[7].patch=patches[3].patch;P.mix[6].wave=P.mix[7].wave='auto'}
      const originalTimeout=window.setTimeout.bind(window),realReport=reportStatus,timeline={};
      if(fixture.throttle)window.setTimeout=(fn,ms,...args)=>originalTimeout(fn,ms===0?200:ms,...args);
-     let start=performance.now();reportStatus=msg=>{if(msg.startsWith('Preparing instruments')&&timeline.first===undefined)timeline.first=performance.now()-start;if(msg.startsWith('Rendering audio'))timeline.preparation=performance.now()-start;realReport(msg)};
+     let start=performance.now();reportStatus=msg=>{if(msg.startsWith('Preparing instruments')&&timeline.first===undefined)timeline.first=performance.now()-start;if(msg.startsWith('Rendering audio')&&timeline.preparation===undefined)timeline.preparation=performance.now()-start;realReport(msg)};
      busy=true;let b;try{b=await getMix()}finally{busy=false;window.setTimeout=originalTimeout;reportStatus=realReport}
      const total=performance.now()-start,stats=measure(b),pcm=[];for(let ch=0;ch<b.numberOfChannels;ch++){let a=b.getChannelData(ch);for(let j=0;j<4096;j++)pcm.push(a[Math.floor((j+.5)*a.length/4096)])}
      let warmStart=performance.now(),warm=await getMix(),cachedMs=performance.now()-warmStart;
