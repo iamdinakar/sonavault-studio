@@ -6,10 +6,13 @@ on:
     branches: [main]
     paths: ['index.html', 'tests/**', 'scripts/**', 'packs/**', '.github/workflows/**']
   workflow_dispatch:
+  schedule:
+    - cron: '17 15 * * *' # Read-only daily maintenance, away from the weekly publisher
 permissions:
   contents: read
 jobs:
   browser:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 24
     strategy:
@@ -38,6 +41,7 @@ jobs:
           node tests/project-storage.cjs ${{ matrix.browser }}
           node tests/browser-release.cjs ${{ matrix.browser }}
   engine:
+    if: github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
@@ -45,4 +49,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - run: node --test tests/production-health.test.cjs
       - run: node tests/smoke.cjs && node tests/production.cjs && node tests/master-catalog.cjs && node tests/expansion.cjs
+  production-health:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check the public studio and its two remote manifests
+        run: node scripts/production-health.cjs
