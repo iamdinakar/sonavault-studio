@@ -15,7 +15,7 @@ const {pathToFileURL}=require('node:url');
   await page.route(/^https?:\/\//,route=>route.abort());
   await page.goto(pathToFileURL(path.resolve(process.argv[3]||'index.html')).href+'?demo=1');
   async function setup(bars,master){await page.evaluate(({bars,master})=>{P=init();Object.assign(P,{bars,bpm:120,seed:13234});generatePatterns();generateProgression();arrange();presetMix();if(typeof applyFullMix==='function')applyFullMix(P);if(master)P.master.fx=masterFXPreset('Analog Warmth');changed();show(3)},{bars,master})}
-  async function verify(button,preview,bars=4){let started=Date.now();await page.locator(button).click();await page.waitForFunction(()=>playing&&ctx?.state==='running',null,{timeout:180000});let result=await page.evaluate(async()=>{let max=0,a=new Float32Array(2048);for(let i=0;i<20;i++){graph.analyser.getFloatTimeDomainData(a);for(let v of a)max=Math.max(max,Math.abs(v));await new Promise(r=>setTimeout(r,35))}let b=source.buffer,stats=measure(b),header=new Uint8Array(await wav(b).slice(0,12).arrayBuffer());return {bars:playProject.bars,projectBars:P.bars,peak:max,rms:stats.rms,bufferPeak:stats.peak,duration:b.duration,wav:String.fromCharCode(...header),recordingNode:!!graph.recDest,clock:$('clock').textContent}});assert.equal(result.bars,preview?4:bars);assert.equal(result.projectBars,bars);assert.ok(result.duration>=result.bars*2);assert.ok(result.peak>.00001&&result.rms>.00001&&result.bufferPeak>0);assert.ok(result.wav.startsWith('RIFF')&&result.wav.endsWith('WAVE'));assert.equal(result.recordingNode,false);assert.notEqual(result.clock,'01:01:01');await page.locator('#stop').click();await page.waitForFunction(()=>!playing&&source===null);console.log(JSON.stringify({kind,preview,seconds:(Date.now()-started)/1000,...result}));}
+  async function verify(button,preview,bars=4){let started=Date.now();await page.locator(button).click();await page.waitForFunction(()=>playing&&ctx?.state==='running',null,{timeout:180000});let result=await page.evaluate(async()=>{let max=0,a=new Float32Array(2048);for(let i=0;i<20;i++){graph.analyser.getFloatTimeDomainData(a);for(let v of a)max=Math.max(max,Math.abs(v));await new Promise(r=>setTimeout(r,35))}let b=source.buffer,stats=measure(b),header=new Uint8Array(await wav(b).slice(0,12).arrayBuffer());return {bars:playProject.bars,projectBars:P.bars,peak:max,rms:stats.rms,bufferPeak:stats.peak,duration:b.duration,wav:String.fromCharCode(...header),recordingNode:!!graph.recDest,clock:$('clock').textContent}});assert.equal(result.bars,preview?4:bars);assert.equal(result.projectBars,bars);assert.ok(result.duration>=result.bars*2);assert.ok(result.peak>.00001&&result.rms>.00001&&result.bufferPeak>0);assert.ok(result.wav.startsWith('RIFF')&&result.wav.endsWith('WAVE'));assert.equal(result.recordingNode,false);assert.notEqual(result.clock,'01:01:01');await page.locator('#stop').click();await page.waitForFunction(()=>!playing&&source===null);assert.equal(await page.locator('#status').textContent(),'Playback stopped.');assert.equal(await page.locator('#transportStatus').textContent(),'Playback stopped.');assert.equal(await page.locator('#clock').textContent(),'01:01:01');console.log(JSON.stringify({kind,preview,seconds:(Date.now()-started)/1000,...result}));}
   await setup(4,false);await verify('#play',false);
   await setup(8,true);await verify('#playPreview',true,8);
   await page.locator('#audioHelp summary').click();
@@ -23,7 +23,7 @@ const {pathToFileURL}=require('node:url');
   await page.locator('#nativePlay').click();
   await page.waitForFunction(()=>{let a=$('nativeAudio');return !a.paused&&a.currentTime>.15&&a.duration>1.9},null,{timeout:15000});
   await page.locator('#stop').click();
-  await page.waitForFunction(()=>$('nativeAudio').paused&&!playing);
+  await page.waitForFunction(()=>$('nativeAudio').paused&&!playing);assert.equal(await page.locator('#nativeStatus').textContent(),'Native playback stopped. Press Listen to replay.');
   await page.locator('#nativePreview').click();
   await page.waitForFunction(()=>!$('nativePlay').disabled&&$('nativeAudio').readyState>=1,null,{timeout:180000});
   assert.equal(await page.evaluate(()=>P.bars),8);
@@ -31,7 +31,7 @@ const {pathToFileURL}=require('node:url');
   await page.locator('#nativePlay').click();
   await page.waitForFunction(()=>{let a=$('nativeAudio');return !a.paused&&a.currentTime>.15},null,{timeout:15000});
   await page.locator('#stop').click();
-  await page.waitForFunction(()=>$('nativeAudio').paused&&!playing);
+  await page.waitForFunction(()=>$('nativeAudio').paused&&!playing);assert.equal(await page.locator('#nativeStatus').textContent(),'Native playback stopped. Press Listen to replay.');
   console.log(JSON.stringify({kind,nativeSpeakerTest:true,nativePreview:true,nativeDur,projectBars:await page.evaluate(()=>P.bars)}));
   await setup(32,true);await verify('#play',false,32);
   assert.equal(await page.evaluate(()=>window.__captureAttempts),0,'Ordinary playback must never request capture');
