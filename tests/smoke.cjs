@@ -47,3 +47,21 @@ vm.runInContext(src,demo,{timeout:10000});
 vm.runInContext("P.genre='Rock';generatePatterns();generateProgression();arrange();presetMix();save();save(false);",demo,{timeout:10000});
 assert.equal(demoAccesses,0);
 console.log({validCanvasCalls:calls,demoStorageAccesses:demoAccesses});
+// Transport status must agree with stopped audio, without hiding cancellation or idle errors.
+vm.runInContext(`
+ const player=$('nativeAudio');player.paused=true;player.pause=function(){this.paused=true};player.currentTime=0;
+ let stopped=0;playing=true;source={stop(){stopped++}};reportStatus('Playing four-bar preview.');stop();
+ assert.equal(stopped,1);assert.equal(playing,false);assert.equal(source,null);
+ assert.equal($('status').textContent,'Playback stopped.');
+ assert.equal($('transportStatus').textContent,'Playback stopped.');
+ assert.equal($('clock').textContent,'01:01:01');
+ reportStatus('Render failed: fixture');stop();assert.equal($('status').textContent,'Render failed: fixture');
+ activePreparation={cancelled:false};stop();assert.equal(activePreparation.cancelled,true);assert.equal($('status').textContent,'Cancelling preparation…');activePreparation=null;
+ player.paused=false;player.currentTime=3;\$('nativeStatus').textContent='Native audio is playing.';stop();
+ assert.equal(player.paused,true);assert.equal(player.currentTime,0);assert.equal($('nativeStatus').textContent,'Native playback stopped. Press Listen to replay.');
+ ctx={state:'running',currentTime:0,createBufferSource:()=>({connect(){},start(){},stop(){}})};
+ graph={gain:{}};begin({duration:2},false,P);reportStatus('Playing four-bar preview.');source.onended();
+ assert.equal(playing,false);assert.equal(source,null);assert.equal($('status').textContent,'Playback finished.');assert.equal($('transportStatus').textContent,'Playback finished.');
+ let recordedStops=0;recorder={state:'recording',stop(){recordedStops++;this.state='inactive'}};playing=true;source={stop(){}};reportStatus('Recording video…');stop();assert.equal(recordedStops,1);assert.equal($('status').textContent,'Recording video…');recorder=null;
+`,ctx,{timeout:10000});
+console.log('Transport stop, finish, native status and cancellation fixtures passed.');
