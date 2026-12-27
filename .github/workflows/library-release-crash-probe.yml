@@ -1,0 +1,39 @@
+name: Diagnostic WebKit library-release process closure
+on:
+  pull_request:
+    paths: ['tests/browser-release-crash-probe.cjs', '.github/workflows/library-release-crash-probe.yml']
+permissions:
+  contents: read
+jobs:
+  webkit-release-probe:
+    if: github.event.repository.private == false && github.head_ref == 'diagnostic/library-release-crash'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [v35, candidate]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned WebKit test harness
+        run: |
+          npm install --ignore-scripts --no-save --prefix "$RUNNER_TEMP/sona-browser" playwright@1.62.1
+          node "$RUNNER_TEMP/sona-browser/node_modules/playwright/cli.js" install --with-deps webkit
+      - name: Run unchanged release assertions with fixture-bound checkpoints
+        env:
+          NODE_PATH: ${{ runner.temp }}/sona-browser/node_modules
+          FIXTURE: ${{ matrix.fixture }}
+        run: |
+          if [ "$FIXTURE" = "v35" ]; then
+            git show 4a54e026b2b74f7104f32a2c3ec5771989b43e25:index.html > "$RUNNER_TEMP/sona-v35.html"
+            target="$RUNNER_TEMP/sona-v35.html"
+          else
+            target="index.html"
+          fi
+          node tests/browser-release-crash-probe.cjs webkit "$target"
