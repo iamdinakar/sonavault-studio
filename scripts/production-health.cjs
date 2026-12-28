@@ -9,6 +9,7 @@ const assets=[
  {name:'catalog',url:RAW+'catalog.json',type:/^(?:text\/plain|application\/json)(?:;|$)/i,max:512*1024},
  {name:'library',url:RAW+'library.json',type:/^(?:text\/plain|application\/json)(?:;|$)/i,max:512*1024}
 ];
+const DAY_MS=86400000,WEEK_MS=7*DAY_MS;
 const week=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString().slice(0,10)===x&&new Date(x).getUTCDay()===1;
 function validate(name,body){
  if(name==='studio'){
@@ -24,8 +25,11 @@ function validate(name,body){
   return {week:data.week,items:data.packs.length};
  }
  assert.ok(data.engine==='original-procedural-v1'&&Array.isArray(data.releases)&&data.releases.length>0&&data.releases.length<=260,'library release schema invalid');
- assert.ok(data.releases.every((r,i)=>r&&week(r.week)&&/^[a-f0-9]{8}$/.test(r.digest)&&r.instruments===10&&r.effects===6&&r.visuals===6&&(!i||Date.parse(r.week)-Date.parse(data.releases[i-1].week)===604800000)),'library release data invalid');
- return {week:data.releases.at(-1).week,releases:data.releases.length};
+ assert.ok(data.releases.every((r,i)=>r&&week(r.week)&&/^[a-f0-9]{8}$/.test(r.digest)&&r.instruments===10&&r.effects===6&&r.visuals===6&&(!i||r.week>data.releases[i-1].week)),'library release data invalid');
+ // Dates have already been validated as strictly increasing UTC Mondays.
+ const first=data.releases[0].week,last=data.releases.at(-1).week;
+ const skippedWeeks=(Date.parse(last)-Date.parse(first))/WEEK_MS-(data.releases.length-1);
+ return {week:last,releases:data.releases.length,skippedWeeks};
 }
 async function check(fetcher=fetch){
  // Parallel, independent bounded GETs; no retries or redirected requests.
@@ -45,5 +49,15 @@ async function check(fetcher=fetch){
  if(errors.length)throw Error(errors.join('; '));
  return results.map(x=>x.value);
 }
-if(require.main===module)check().then(results=>console.log(JSON.stringify({checkedAt:new Date().toISOString(),production:results}))).catch(e=>{console.error('Production HTTP smoke failed: '+e.message);process.exitCode=1});
-module.exports={check,validate,assets};
+function publicationFreshness(results,now=new Date()){
+ const monday=new Date(now);
+ monday.setUTCHours(0,0,0,0);
+ monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+ const lag=name=>(monday.getTime()-Date.parse(results.find(r=>r.name===name).week))/WEEK_MS;
+ return {expectedWeek:monday.toISOString().slice(0,10),catalogWeeksBehind:lag('catalog'),libraryWeeksBehind:lag('library')};
+}
+if(require.main===module)check().then(results=>{
+ const now=new Date();
+ console.log(JSON.stringify({checkedAt:now.toISOString(),production:results,publication:publicationFreshness(results,now)}));
+}).catch(e=>{console.error('Production HTTP smoke failed: '+e.message);process.exitCode=1});
+module.exports={check,validate,assets,publicationFreshness};
